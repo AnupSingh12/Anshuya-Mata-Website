@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import getLanguageRoute from "./languageRoutes";
 import "./Navbar.css";
 
 export default function NavbarHindi() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const navItems = [
     { to: "/IntroductionPageHindi", label: "अनसूया आश्रम परिचय" },
@@ -18,7 +20,13 @@ export default function NavbarHindi() {
 
   return (
     <>
-      <nav className="hindi-nav-root">
+      <nav className="hindi-nav-root" aria-label="मुख्य नेविगेशन">
+        <div className="nh-institution-bar">
+          <span>{"\u0936\u094d\u0930\u0940\u0020\u0905\u0928\u0938\u0942\u092f\u093e\u0020\u092e\u093e\u0924\u093e\u0020\u092e\u0902\u0926\u093f\u0930"}</span>
+          <Link to={getLanguageRoute(pathname)} className="nh-language-switch" aria-label="Switch language">
+            {"\u0939\u093f\u0928\u094d\u0926\u0940"} / English
+          </Link>
+        </div>
         <div className="nh-content">
           {/* Logo */}
           <Link to="/" className="nh-logo">
@@ -30,6 +38,8 @@ export default function NavbarHindi() {
             className="nh-toggle-btn"
             onClick={() => setOpen(!open)}
             aria-label="Toggle navigation"
+            aria-expanded={open}
+            aria-controls="site-mobile-menu"
           >
             <span className={open ? "nh-icon-close" : "nh-icon-menu"}>
               {open ? "✕" : "☰"}
@@ -40,9 +50,9 @@ export default function NavbarHindi() {
           <ul className="nh-links">
             {navItems.map((item, index) => (
               <li key={index}>
-                <Link to={item.to} className="nh-link">
+                <NavLink to={item.to} className={({ isActive }) => `nh-link${isActive ? " active" : ""}`}>
                   {item.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -56,7 +66,7 @@ export default function NavbarHindi() {
       ></div>
 
       {/* Mobile Slide Menu */}
-      <div className={`nh-mobile-menu ${open ? "open" : ""}`}>
+      <div id="site-mobile-menu" className={`nh-mobile-menu ${open ? "open" : ""}`} aria-hidden={!open}>
         <div className="nh-mobile-header">
           <span className="nh-mobile-logo-text">मेन्यू</span>
           <button className="nh-close-btn" onClick={() => setOpen(false)}>
@@ -66,13 +76,13 @@ export default function NavbarHindi() {
         <ul className="nh-mobile-list">
           {navItems.map((item, index) => (
             <li key={index}>
-              <Link
+              <NavLink
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="nh-mobile-link"
+                className={({ isActive }) => `nh-mobile-link${isActive ? " active" : ""}`}
               >
                 {item.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>

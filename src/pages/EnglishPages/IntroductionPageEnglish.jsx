@@ -45,11 +45,7 @@ const sections = [
 
 function IntroductionPageEnglish() {
   useEffect(() => {
-    document.body.style.overflowX = "hidden";
     AOS.init({ duration: 1000, once: true });
-    return () => {
-      document.body.style.overflowX = "auto";
-    };
   }, []);
 
   return (

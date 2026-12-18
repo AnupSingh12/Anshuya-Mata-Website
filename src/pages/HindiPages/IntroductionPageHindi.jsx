@@ -61,7 +61,7 @@ export default function IntroductionPageHindi() {
     <>
       <NavbarHindi />
       {/* Use the new string class names */}
-      <main className="intro-pageContainer">
+      <main className="intro-pageContainer intro-hindi" lang="hi">
         <div className="intro-container">
           <h1 className="intro-pageHeader" data-aos="fade-down">
             अनसूया आश्रम परिचय

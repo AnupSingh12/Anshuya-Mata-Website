@@ -6,10 +6,11 @@
   align-items: center;
   justify-content: center;
 
+  min-height: 100vh;
+  min-height: 100svh;
   min-height: 100dvh;
-  height: 100vh;
-  padding: 2rem;
-  gap: 2.5rem;
+  padding: clamp(1rem, 5vh, 3rem) 1rem;
+  gap: 1.75rem;
 
   /* IMPORTANT: For Vite/Create React App, if your image is in the 
     /public folder, the path should be '/Home-page/mandir.jpg' 
@@ -20,10 +21,10 @@
   background-repeat: no-repeat;
 
   /* Subtle zoom animation on the background */
-  animation: bgZoom 30s ease-in-out infinite alternate, fadeIn 1.5s ease-out;
+  animation: fadeIn 1.2s ease-out, backgroundDrift 30s ease-in-out 1.2s infinite alternate;
   position: relative;
   z-index: 1;
-  overflow: hidden; /* Prevents overflow from animations */
+  overflow-x: hidden;
 }
 
 /* Dark overlay to ensure text is readable */
@@ -31,8 +32,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35); /* Slightly darker for better contrast */
+  background: linear-gradient(90deg, rgba(34, 24, 19, 0.48), rgba(34, 24, 19, 0.18)), linear-gradient(0deg, rgba(28, 20, 16, 0.32), transparent 65%);
   z-index: 0;
+  animation: overlayBreath 10s ease-in-out 1s infinite alternate;
 }
 
 /* --- CARD REDESIGN ---
@@ -41,28 +43,59 @@
 .card {
   text-align: center;
   position: relative;
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
-  border-radius: 1.5rem;
-  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.5rem, 6vw, 4rem);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(var(--blur-glass));
-  -webkit-backdrop-filter: blur(var(--blur-glass));
+  background: rgba(47, 34, 28, 0.52);
+  border: 1px solid rgba(255, 244, 224, 0.3);
+  border-radius: 12px;
+  padding: clamp(1.5rem, 3.75vw, 3rem) clamp(1.125rem, 5.25vw, 3.75rem);
+  box-shadow: 0 22px 60px rgba(22, 14, 10, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
   /* Staggered animation: uses '--anim-delay' from the JSX */
   animation: slideUpFade 1.2s ease-out backwards;
   animation-delay: var(--anim-delay, 0s);
 
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
   z-index: 1;
-  width: 100%;
-  max-width: 850px;
+  isolation: isolate;
+  width: min(67.5vw, 885px);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   margin-inline: auto;
+}
+
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid rgba(255, 214, 156, 0.22);
+  border-radius: inherit;
+  box-shadow: 0 0 28px rgba(229, 166, 89, 0.13);
+  content: "";
+  pointer-events: none;
+  animation: cardAura 8s ease-in-out 1.5s infinite alternate;
+}
+
+.card::after {
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #f2bd79, #fff0d4, #f2bd79, transparent);
+  background-size: 200% 100%;
+  content: "";
+  opacity: 0.85;
+  animation: goldShimmer 7s ease-in-out 1.8s infinite;
 }
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 224, 184, 0.56);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.32), 0 0 28px rgba(220, 153, 76, 0.16);
 }
 
 /* --- TYPOGRAPHY ---
@@ -70,27 +103,23 @@
 */
 .heading {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw + 0.5rem, 3.2rem);
+  font-size: clamp(2.5rem, 3.7vw, 3.3rem);
   font-weight: 700;
   margin-bottom: 0.75rem;
   color: var(--text-light);
 
   /* Subtle Shine Animation */
-  background: linear-gradient(120deg, #fff, #eee, #fff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-size: 200% 100%;
-  animation: shine 8s linear infinite, slideUpFade 1.2s ease-out backwards;
+  color: #fff8ed;
+  animation: slideUpFade 1.2s ease-out backwards;
   animation-delay: var(--anim-delay, 0s);
 }
 
 .subheading {
   font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 2.5vw + 0.3rem, 2rem);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
   font-weight: 500;
   margin-bottom: 1.5rem;
-  color: var(--text-light-muted);
+  color: #f3d7b0;
 
   animation: slideUpFade 1.2s ease-out backwards;
   animation-delay: var(--anim-delay, 0s);
@@ -103,8 +132,17 @@
 
 .regInfo p {
   color: var(--text-light-muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
   opacity: 0.8;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #f2bd79;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
 /* --- BUTTON REDESIGN ---
@@ -114,7 +152,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 1rem;
   z-index: 1;
 
   animation: slideUpFade 1.2s ease-out backwards;
@@ -123,34 +161,48 @@
 
 .langBtn {
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--text-light);
+  color: #382820;
 
   /* Transparent background with a border */
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid var(--text-light);
+  background: #f3bd77;
+  border: 1px solid #f3bd77;
 
-  padding: 0.75rem 1.75rem;
-  border-radius: 50px; /* Pill shape */
+  min-height: 72px;
+  min-width: 190px;
+  padding: 0.9rem 1.7rem;
+  border-radius: 7px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  text-decoration: none;
+  color: #382820;
 
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.langBtn span { transition: transform 0.25s ease; }
 
 .langBtn:hover,
 .langBtn:focus-visible {
   /* Fill in on hover */
-  background: var(--text-light);
-  color: var(--text-dark);
+  background: #fff6e8;
+  border-color: #fff6e8;
+  color: #382820;
 
   /* Modern hover effect: scale + shadow */
   transform: scale(1.05);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
+
+.langBtn:hover span,
+.langBtn:focus-visible span { transform: translateX(4px); }
 
 /* --- ANIMATIONS ---
 */
@@ -175,6 +227,26 @@
   }
 }
 
+@keyframes backgroundDrift {
+  from { background-position: 48% 50%; }
+  to { background-position: 52% 46%; }
+}
+
+@keyframes overlayBreath {
+  from { opacity: 0.9; }
+  to { opacity: 1; }
+}
+
+@keyframes cardAura {
+  from { opacity: 0.45; box-shadow: 0 0 18px rgba(229, 166, 89, 0.08); }
+  to { opacity: 1; box-shadow: 0 0 34px rgba(229, 166, 89, 0.2); }
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 100% 0; opacity: 0.5; }
+  50% { background-position: 0 0; opacity: 1; }
+}
+
 /* Background image zoom */
 @keyframes bgZoom {
   0% {
@@ -186,13 +258,10 @@
 }
 
 /* Heading shine effect */
-@keyframes shine {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .container, .container::before, .card, .card::before, .card::after,
+  .heading, .subheading, .regInfo, .buttonGroup { animation: none; }
+  .langBtn, .langBtn span { transition: none; }
 }
 
 /* --- RESPONSIVE TWEAKS ---
@@ -211,22 +280,44 @@
   }
 
   .container {
-    /* Ensure background is not over-zoomed on mobile */
-    animation: fadeIn 1.5s ease-out;
     background-size: cover;
     background-attachment: scroll;
+    background-position: center;
+    animation: fadeIn 1.2s ease-out;
+    justify-content: center;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom));
   }
+
+  .card { width: min(90vw, 620px); min-height: 300px; }
 }
 
 @media (max-width: 480px) {
-  .buttonGroup {
+  .card { width: 100%; min-width: 0; min-height: 0; padding: 1.75rem 1.15rem; border-radius: 10px; }
+  .eyebrow { font-size: .68rem; letter-spacing: .12em; }
+  .heading { max-width: 100%; font-size: clamp(1.9rem, 8vw, 2.25rem); line-height: 1.18; overflow-wrap: anywhere; }
+  .subheading { margin-bottom: 1rem; font-size: 1rem; line-height: 1.4; }
+  .regInfo p { font-size: .92rem; }
+  .buttonGroup:global(.home-language-buttons) {
     flex-direction: column;
     gap: 0.75rem;
     width: 100%;
-    max-width: 300px;
+    max-width: 100%;
+    padding: 0;
   }
 
+  :global(.home-language-buttons) > a { display: block; width: 100%; max-width: 100%; }
   .langBtn {
     width: 100%;
+    min-height: 52px;
+    min-width: 0;
   }
+}
+
+@media (hover: none) {
+  .card:hover { transform: none; border-color: rgba(255, 244, 224, 0.3); }
+  .langBtn:hover { transform: none; box-shadow: none; }
+}
+
+@media (max-height: 650px) and (min-width: 769px) {
+  .container { justify-content: flex-start; }
 }

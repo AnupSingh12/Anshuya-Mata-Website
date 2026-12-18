@@ -1,7 +1,7 @@
 /* --- Footer Variables --- */
 :root {
-  --af-gold: #ffd369;
-  --af-bg-glass: rgba(0, 0, 0, 0.85); /* Matches navbar */
+  --af-gold: #e4ad69;
+  --af-bg-glass: #30231d;
   --af-text-white: #ffffff;
   --af-text-grey: #adb5bd;
 }
@@ -12,8 +12,8 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--af-text-white);
-  padding-top: 50px;
-  font-family: "Poppins", sans-serif;
+  padding: 42px 20px 18px;
+  font-family: var(--font-body);
   box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1);
 }
 
@@ -163,14 +163,15 @@
 
 /* --- Content Wrapper --- */
 .af-content {
-  max-width: 800px; /* Limits width so text doesn't stretch too far */
+  max-width: 800px;
   margin: 0 auto;
 }
 
 /* --- Title Style --- */
 .af-title {
   color: var(--af-gold);
-  font-size: 1.8rem;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
   font-weight: 700;
   margin-bottom: 20px;
   letter-spacing: 1px;

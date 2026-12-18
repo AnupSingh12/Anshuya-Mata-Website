@@ -2,6 +2,7 @@ import "../../Styling/TempleAdministration.css";
 import NavigationButtons from "../../layout/NavigationButtons/NavigationButtons.jsx";
 import FooterHindi from "../../layout/Footer/FooterHindi.jsx";
 import NavbarHindi from "../../layout/Navbar/NavbarHindi.jsx";
+import templeAdministrationImage from "../../assets/TempleAdminstration/templeAdinistration.jpg";
 
 export default function TempleAdministrationHindi() {
   return (
@@ -11,6 +12,13 @@ export default function TempleAdministrationHindi() {
         <section className="temple-admin-hero">
           <div className="overlay">
             <div className="admin-text-wrapper">
+              <img
+                src={templeAdministrationImage}
+                alt=""
+                className="admin-temple-image"
+                loading="eager"
+                decoding="async"
+              />
               <h1 className="admin-hero-heading">अनसूया आश्रम का प्रबन्धन</h1>
               <p className="admin-hero-paragraph">
                 अनसूया आश्रम प्रबन्धन मण्डल घाटी के 09 गावों की समिति जो अनसूया

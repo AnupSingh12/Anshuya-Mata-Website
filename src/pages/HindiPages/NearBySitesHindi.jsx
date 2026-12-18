@@ -6,17 +6,17 @@ import NavbarHindi from "../../layout/Navbar/NavbarHindi.jsx";
 import FooterHindi from "../../layout/Footer/FooterHindi.jsx";
 import NavigationButtons from "./../../layout/NavigationButtons/NavigationButtons.jsx";
 
-import vanDeviDevta from "../../assets/NearbySites/vanDeviDevta.jpg";
-import chetrapal from "../../assets/NearbySites/chetrapal.jpg";
-import shivParvati from "../../assets/NearbySites/shiv-parvati.jpg";
-import dattatreLing from "../../assets/NearbySites/detatreLing.jpg";
-import arunimanthanRock from "../../assets/NearbySites/ArunimanthanRock.png";
-import chauriKaGanesh from "../../assets/NearbySites/chauriKaGanesh.jpg";
-import bheravnath from "../../assets/NearbySites/bheravnath.jpg";
-import kumkumTree from "../../assets/NearbySites/KumkumTree.png";
-import vatVriksh from "../../assets/NearbySites/vatVriksh-2.png";
-import vatrani from "../../assets/NearbySites/vatrani.png";
-import atriWaterFall from "../../assets/NearbySites/AtriWaterFall.webp";
+import vanDeviDevta from "../../assets/NearBySites/vanDeviDevta.jpg";
+import chetrapal from "../../assets/NearBySites/chetrapal.jpg";
+import shivParvati from "../../assets/NearBySites/shiv-parvati.jpg";
+import dattatreLing from "../../assets/NearBySites/detatreLing.jpg";
+import arunimanthanRock from "../../assets/NearBySites/ArunimanthanRock.png";
+import chauriKaGanesh from "../../assets/NearBySites/chauriKaGanesh.jpg";
+import bheravnath from "../../assets/NearBySites/bheravnath.jpg";
+import kumkumTree from "../../assets/NearBySites/KumkumTree.png";
+import vatVriksh from "../../assets/NearBySites/vatVriksh-2.png";
+import vatrani from "../../assets/NearBySites/vatrani.png";
+import atriWaterFall from "../../assets/NearBySites/AtriWaterFall.webp";
 
 import bheemchula from "../../assets/YatraPath/bheemchula.jpg";
 import pandavPratima from "../../assets/YatraPath/pandavPratima.jpg";
@@ -130,7 +130,7 @@ export default function NearBySitesHindi() {
 
             <div className="yatra-section mt-5 pt-5" data-aos="fade-up">
               <h2 className="text-center mb-4">
-                Deities and Ancient Inscriptions on the Yatra Path
+                {"\u0905\u0928\u0938\u0942\u092f\u093e\u0020\u0906\u0936\u094d\u0930\u092e\u0020\u091c\u093e\u0928\u0947\u0020\u0935\u093e\u0932\u0947\u0020\u092f\u093e\u0924\u094d\u0930\u093e\u0020\u092e\u093e\u0930\u094d\u0917\u0020\u092e\u0947\u0902\u0020\u092a\u0921\u093c\u0928\u0947\u0020\u0935\u093e\u0932\u0947\u0020\u0926\u0947\u0935\u0940\u2013\u0926\u0947\u0935\u0924\u093e\u0020\u090f\u0935\u0902\u0020\u092a\u094d\u0930\u093e\u091a\u0940\u0928\u0020\u091a\u093f\u0928\u094d\u0939\u0020\u002f\u0020\u0932\u0947\u0916"}
               </h2>
               <div className="row gy-4">
                 {yatraElements.map((elem, i) => (

@@ -1,0 +1,112 @@
+/* Shared responsive typography scale for every page and language. */
+:root {
+  --hn-height: 108px;
+  --type-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --type-h1: clamp(1.85rem, 1.35rem + 2.1vw, 3rem);
+  --type-h2: clamp(1.4rem, 1.05rem + 1.2vw, 2rem);
+  --type-h3: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+}
+
+/* Keep rem predictable; fluid sizing is handled by the shared tokens above. */
+html { font-size: 16px; }
+html, body, #root { width: 100%; max-width: 100%; }
+
+@media (min-width: 768px) {
+  body #root .container {
+    width: min(94%, 1400px);
+    max-width: 1400px;
+  }
+
+  body #root .intro-container { width: min(100%, 1320px); }
+  body #root .festivals-content { max-width: 1320px; }
+  /* Keep the website development background full-bleed; constrain its inner card instead. */
+  body #root .website-dev-container { width: 100%; max-width: none; }
+}
+
+@media (max-width: 767px) {
+  html, body, #root { overflow-x: clip; }
+  body #root .home-page-container {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100svh;
+    padding: 1.25rem 16px;
+    align-items: stretch;
+  }
+
+  body #root .home-page-container .home-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  body #root .home-page-container .home-card h1 {
+    max-width: 100%;
+    font-size: clamp(1.65rem, 8vw, 2rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  body #root .home-page-container .home-card h2 {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  body #root .home-language-buttons {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body #root .home-language-buttons > a,
+  body #root .home-language-buttons button {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    justify-content: center;
+  }
+
+  body #root .container {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  body #root .intro-container { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  :root { --hn-height: 100px; }
+}
+
+/* Normalize text hierarchy across English and Hindi pages. */
+body #root {
+  font-size: var(--type-body);
+}
+
+body #root h1 {
+  font-size: var(--type-h1) !important;
+  line-height: 1.28;
+}
+
+body #root h2 {
+  font-size: var(--type-h2) !important;
+  line-height: 1.38;
+}
+
+body #root h3 {
+  font-size: var(--type-h3) !important;
+  line-height: 1.42;
+}
+
+body #root p {
+  font-size: var(--type-body) !important;
+}

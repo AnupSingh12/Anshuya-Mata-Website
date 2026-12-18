@@ -5,6 +5,15 @@ import "aos/dist/aos.css";
 import NavbarEnglish from "../../layout/Navbar/NavbarEnglish.jsx";
 import FooterEnglish from "../../layout/Footer/FooterEnglish.jsx";
 import NavigationButtons from "../../layout/NavigationButtons/NavigationButtons.jsx";
+import basantPanchamiImage from "../../assets/FestivalsAndRituals/basnatPanchami.jpg";
+import rakshaBandhanImage from "../../assets/FestivalsAndRituals/RakhaBandhan.jpg";
+import navratriImage from "../../assets/FestivalsAndRituals/navratri.jpg";
+
+const festivalImages = {
+  "basnatPanchami.jpg": basantPanchamiImage,
+  "RakhaBandhan.jpg": rakshaBandhanImage,
+  "navratri.jpg": navratriImage,
+};
 
 const festivals = [
   {
@@ -47,6 +56,13 @@ export default function FestivalsAndRituals() {
               key={index}
               data-aos="fade-up"
             >
+              <img
+                src={festivalImages[festival.image]}
+                alt={festival.title}
+                className="festival-image"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="festival-info">
                 <h2>{festival.title}</h2>
                 <p>{festival.description}</p>

@@ -3,8 +3,8 @@ import styles from "./Home.module.css";
 
 export default function Home() {
   return (
-    <main className={styles.container}>
-      <section className={styles.card} style={{ "--anim-delay": "0.2s" }}>
+    <main className={`${styles.container} home-page-container`}>
+      <section className={`${styles.card} home-card`} style={{ "--anim-delay": "0.2s" }}>
         <h1 className={styles.heading} style={{ "--anim-delay": "0.4s" }}>
           Shri Ansuya Mata Mandir Trust Committee
         </h1>
@@ -18,12 +18,12 @@ export default function Home() {
         </div>
       </section>
 
-      <div className={styles.buttonGroup} style={{ "--anim-delay": "1.0s" }}>
-        <Link to="/IntroductionPageEnglish">
-          <button className={styles.langBtn}>English</button>
+      <div className={`${styles.buttonGroup} home-language-buttons`} style={{ "--anim-delay": "1.0s" }}>
+        <Link className={styles.langBtn} to="/IntroductionPageEnglish">
+          English <span aria-hidden="true">&#8594;</span>
         </Link>
-        <Link to="/IntroductionPageHindi">
-          <button className={styles.langBtn}>हिन्दी</button>
+        <Link className={styles.langBtn} to="/IntroductionPageHindi">
+          हिन्दी <span aria-hidden="true">&#8594;</span>
         </Link>
       </div>
     </main>

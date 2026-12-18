@@ -1,5 +1,9 @@
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "./Styling/ResponsiveScale.css";
+import "./Styling/HeritageTheme.css";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import AOS from "aos";
 import Home from "./pages/HomePage/Home";
 import IntroductionPageEnglish from "./pages/EnglishPages/IntroductionPageEnglish.jsx";
 import NearBySites from "./pages/EnglishPages/NearBySiteEnglish.jsx";
@@ -18,9 +22,33 @@ import WebsiteDevelopmentHindi from "./pages/HindiPages/WebsiteDevelopmentHindi.
 import WorshipAndRitualsHindi from "./pages/HindiPages/WorshipAndRitualsHindi.jsx";
 import DonationHindi from "./pages/HindiPages/DonationHindi.jsx";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = pathname.toLowerCase().includes("hindi") ? "hi" : "en";
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.classList.add("aos-ready");
+    AOS.init({
+      duration: 600,
+      easing: "ease-out-cubic",
+      offset: 50,
+      once: true,
+      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+    AOS.refreshHard();
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
@@ -45,6 +73,10 @@ function App() {
           path="/WebsiteDevelopMentEnglish"
           element={<WebsiteDevelopment />}
         />
+        <Route
+          path="/WebsiteDevelopmentEnglish"
+          element={<WebsiteDevelopment />}
+        />
         <Route path="/DonationEnglish" element={<Donation />} />
       </Routes>
 
@@ -62,6 +94,10 @@ function App() {
         />
         <Route
           path="/WebsiteDevelopmentHindi"
+          element={<WebsiteDevelopmentHindi />}
+        />
+        <Route
+          path="/WebsiteDevelopMentHindi"
           element={<WebsiteDevelopmentHindi />}
         />
         <Route

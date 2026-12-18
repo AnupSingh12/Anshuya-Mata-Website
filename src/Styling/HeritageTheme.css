@@ -1,0 +1,788 @@
+/* Shared Himalayan Sacred Heritage presentation layer. */
+body {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-family: var(--font-body);
+}
+
+body #root h1,
+body #root h2,
+body #root h3 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+body #root .WholeBody .sacred-sites-section h1::after,
+body #root .admin-hero-heading::after,
+body #root .festivals-title::after,
+body #root .anasuya-hero h1::after,
+body #root .worship-heading::after,
+body #root .donation-new-heading::after,
+body #root .section-heading::after {
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--color-accent);
+  content: "";
+}
+
+body #root p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-body);
+}
+
+/* Shared inner-page surfaces and dividers */
+body #root .intro-pageContainer,
+body #root .donation-new-wrapper,
+body #root .annual-fair-body,
+body #root .divine-background {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+body #root .intro-pageContainer::before {
+  border-color: rgba(181, 139, 69, 0.14);
+}
+
+body #root .intro-contentBlock,
+body #root .donation-new-hero,
+body #root .donation-new-bank,
+body #root .fair-section,
+body #root .festival-card,
+body #root .admin-text-wrapper,
+body #root .glass-card,
+body #root .site-card,
+body #root .yatra-item {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-subtle);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body #root .intro-contentBlock,
+body #root .fair-section,
+body #root .festival-card,
+body #root .site-card,
+body #root .yatra-item {
+  transition: border-color var(--duration-normal, 300ms) ease,
+    box-shadow var(--duration-normal, 300ms) ease,
+    transform var(--duration-normal, 300ms) ease;
+}
+
+body #root .intro-contentBlock:hover,
+body #root .fair-section:hover,
+body #root .festival-card:hover,
+body #root .site-card:hover,
+body #root .yatra-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-light);
+  box-shadow: 0 8px 24px rgba(48, 37, 31, 0.09);
+}
+
+/* Landing page keeps the original temple photo as its visual focus. */
+body #root .home-page-container .home-card {
+  background: rgba(48, 37, 31, 0.58);
+  border-color: rgba(230, 210, 170, 0.62);
+  box-shadow: 0 18px 52px rgba(24, 17, 12, 0.2);
+}
+
+body #root .home-page-container .home-card h1,
+body #root .home-page-container .home-card h2,
+body #root .home-page-container .home-card p {
+  color: var(--color-white);
+}
+
+body #root .home-page-container .home-card h2 {
+  color: #f2dfc5;
+}
+
+body #root .home-language-buttons a {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  border-radius: var(--radius-small);
+  box-sizing: border-box;
+  min-width: 180px;
+  min-height: 56px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+body #root .home-language-buttons a:hover,
+body #root .home-language-buttons a:focus-visible {
+  color: var(--color-white);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Nearby sacred places */
+body #root .WholeBody {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  background-image: none;
+  background-attachment: scroll;
+}
+
+body #root .WholeBody .sacred-sites-section {
+  padding-top: calc(var(--hn-height, 108px) + 20px);
+  background: var(--color-background);
+}
+
+body #root .WholeBody .background-overlay {
+  padding: 0;
+  background: transparent;
+}
+
+body #root .WholeBody .container.text-white {
+  color: var(--color-text-primary) !important;
+}
+
+body #root .site-card-body h5 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+body #root .site-card-body p,
+body #root .yatra-item p {
+  color: var(--color-text-secondary);
+}
+
+body #root .yatra-section {
+  border-color: var(--color-border);
+}
+
+body #root .yatra-section h2 {
+  color: var(--color-primary);
+  background: var(--color-surface-secondary);
+  border-color: var(--color-accent-light);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+body #root .yatra-item {
+  background: var(--color-surface);
+}
+
+body #root .yatra-img {
+  border-color: var(--color-accent-light);
+  box-shadow: 0 4px 14px rgba(48, 37, 31, 0.12);
+}
+
+/* Temple administration */
+body #root .temple-adminstration-body {
+  background: var(--color-background);
+}
+
+body #root .temple-admin-hero {
+  min-height: 0;
+  margin-top: 0;
+  padding: calc(var(--hn-height, 108px) + 36px) 24px 48px;
+  background: var(--color-background);
+}
+
+body #root .temple-admin-hero::before,
+body #root .nav-buttons-background::before {
+  display: none;
+}
+
+body #root .temple-admin-hero > .overlay {
+  position: static;
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+
+body #root .admin-text-wrapper {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
+  text-align: left;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+body #root .admin-temple-image {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 30vw, 360px);
+  margin-bottom: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--color-accent-light);
+  border-radius: var(--radius-medium);
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+body #root .admin-hero-heading {
+  padding: 0;
+  color: var(--color-primary);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  letter-spacing: 0;
+}
+
+body #root .admin-hero-paragraph {
+  color: var(--color-text-secondary);
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+body #root .nav-buttons-background {
+  min-height: 0;
+  padding: 24px;
+  background: var(--color-background);
+}
+
+body #root .nav-buttons-background > .overlay-nav {
+  display: none;
+}
+
+/* Festivals */
+body #root .festivals-section {
+  min-height: 0;
+  padding: calc(var(--hn-height, 108px) + 28px) 20px 40px;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+body #root .festivals-section > .overlay {
+  display: none;
+}
+
+body #root .festivals-content {
+  width: min(100%, var(--container-width));
+  padding: 24px;
+}
+
+body #root .festivals-title {
+  margin-bottom: 40px;
+  color: var(--color-primary);
+  text-shadow: none;
+}
+
+body #root .festival-card {
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+body #root .festival-info {
+  color: var(--color-text-primary);
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+body #root .festival-image {
+  display: block;
+  width: 36%;
+  max-width: 380px;
+  height: 250px;
+  margin: 14px;
+  border-radius: var(--radius-medium);
+  object-fit: cover;
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+body #root .festival-image:hover {
+  transform: scale(1.025);
+}
+
+body #root .festival-info h2 {
+  color: var(--color-primary);
+}
+
+body #root .festival-info p {
+  color: var(--color-text-secondary);
+}
+
+body #root img:hover {
+  transform: scale(1.035);
+}
+
+body #root .navigation-buttons-background,
+body #root .nav-buttons-continuous {
+  padding: 24px;
+  background: var(--color-background);
+}
+
+body #root .navigation-buttons-background .nav-overlay {
+  display: none;
+}
+
+/* Annual fair */
+body #root .annual-fair-body {
+  margin-top: 0;
+  padding-top: var(--hn-height, 108px);
+  overflow: clip;
+}
+
+body #root .annual-fair-body::before,
+body #root .annual-fair-body::after {
+  display: none;
+  animation: none;
+}
+
+body #root .anasuya-hero {
+  padding: 36px 20px 12px;
+  color: var(--color-primary);
+  animation: none;
+}
+
+body #root .fair-section {
+  margin-bottom: 28px;
+  border-left: 3px solid var(--color-accent);
+}
+
+body #root .fair-section img {
+  border-radius: var(--radius-medium);
+}
+
+body #root .section-title {
+  color: var(--color-primary);
+}
+
+/* Worship and rituals */
+body #root .divine-background {
+  overflow: visible;
+}
+
+body #root .divine-background::before,
+body #root .divine-background::after {
+  display: none;
+  animation: none;
+}
+
+body #root .worship-section {
+  padding-top: calc(var(--hn-height, 108px) + 28px);
+  color: var(--color-text-primary);
+}
+
+body #root .worship-heading,
+body #root .section-title {
+  color: var(--color-primary);
+  text-shadow: none;
+}
+
+body #root .worship-card {
+  align-items: stretch;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+}
+
+body #root .worship-content p {
+  color: var(--color-text-secondary);
+}
+
+body #root .worship-image {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+body #root blockquote {
+  color: var(--color-text-primary);
+  background: var(--color-surface-secondary);
+  border-left-color: var(--color-accent);
+}
+
+body #root .navigation-buttons-area {
+  padding: 24px 20px 40px;
+}
+
+/* Website development and acknowledgement */
+body #root .website-development-body {
+  margin-top: 0;
+  padding-top: var(--hn-height, 108px);
+  background: var(--color-background);
+}
+
+body #root .website-dev-container {
+  min-height: 0;
+  padding: 32px 20px;
+  overflow: visible;
+  background: var(--color-background);
+}
+
+body #root .swirling-bg::before,
+body #root .nav-buttons-swirl-bg::before {
+  display: none;
+  animation: none;
+}
+
+body #root .glass-card {
+  width: min(100%, 960px);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
+  color: var(--color-text-primary);
+}
+
+body #root .section-heading {
+  color: var(--color-primary);
+  text-shadow: none;
+}
+
+body #root .section-paragraph {
+  color: var(--color-text-secondary);
+}
+
+body #root .signature-box {
+  color: var(--color-text-secondary);
+  border-top-color: var(--color-border);
+}
+
+body #root .signature-box:hover {
+  color: var(--color-primary);
+  text-shadow: none;
+}
+
+body #root .nav-buttons-swirl-bg {
+  padding: 24px;
+  background: var(--color-background);
+}
+
+/* Donation details */
+body #root .donation-new-wrapper {
+  min-height: 0;
+  padding: calc(var(--hn-height, 108px) + 24px) 20px 40px;
+}
+
+body #root .donation-new-hero {
+  width: min(100%, 920px);
+  max-width: 920px;
+  margin-bottom: 24px;
+  border-top: 3px solid var(--color-accent);
+}
+
+body #root .donation-new-heading,
+body #root .bank-title {
+  color: var(--color-primary);
+  letter-spacing: 0;
+}
+
+body #root .donation-new-message,
+body #root .bank-card p {
+  color: var(--color-text-secondary);
+}
+
+body #root .donation-new-bank {
+  border-top: 3px solid var(--color-accent);
+}
+
+body #root .bank-card p {
+  border-bottom-color: var(--color-border);
+}
+
+body #root .nav-buttons-donation {
+  padding: 24px 20px 40px;
+  background: var(--color-background);
+}
+
+/* Shared page navigation and footer */
+body #root .intro-paginationNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: min(100%, var(--container-width));
+  margin: 24px auto 0;
+  padding: 24px 0 40px;
+  border-color: var(--color-border);
+}
+
+body #root .intro-navButton {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  max-width: none;
+  padding: 12px 20px;
+  color: var(--color-white);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body #root .intro-paginationNav > .intro-navButton:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 560px);
+}
+
+body #root .intro-navButton:hover,
+body #root .intro-navButton.intro-prev {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+body #root .intro-navButton.intro-prev:hover {
+  color: var(--color-white);
+  background: var(--color-primary-hover);
+}
+
+body #root .intro-navButton:focus-visible,
+body #root .home-language-buttons a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  body #root .intro-paginationNav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  body #root .intro-navButton,
+  body #root .intro-paginationNav > .intro-navButton:only-child {
+    grid-column: 1;
+    width: 100%;
+    min-height: 52px;
+    padding: 11px 16px;
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body #root .home-language-buttons > a {
+    min-width: 0;
+    min-height: 52px;
+    padding: 11px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #root .intro-navButton,
+  body #root .home-language-buttons a {
+    transition: none;
+  }
+}
+
+body #root .af-footer-container {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-top: 3px solid var(--color-accent);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body #root .af-footer-container h2,
+body #root .af-footer-container p {
+  color: var(--color-white);
+}
+
+body #root .af-footer-container .af-copyright {
+  border-top-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Calm, accessible shared navigation */
+body #root .hindi-nav-root {
+  --hn-height: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: var(--hn-height);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-accent-light);
+  box-shadow: 0 3px 14px rgba(48, 37, 31, 0.07);
+}
+
+body #root .nh-institution-bar {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: max(clamp(16px, 4vw, 48px), calc((100vw - 1384px) / 2));
+  color: var(--color-white);
+  background: var(--color-primary);
+  font-size: clamp(0.64rem, 0.6rem + 0.22vw, 0.82rem);
+  line-height: 1.2;
+}
+
+body #root .nh-language-switch {
+  flex: 0 0 auto;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease;
+}
+
+body #root .nh-language-switch:hover,
+body #root .nh-language-switch:focus-visible {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body #root .nh-content {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+body #root .nh-logo {
+  color: var(--color-primary);
+}
+
+body #root .nh-link,
+body #root .nh-mobile-link {
+  color: var(--color-text-primary);
+}
+
+body #root .nh-link:hover,
+body #root .nh-link:focus-visible,
+body #root .nh-mobile-link:hover,
+body #root .nh-mobile-link:focus-visible {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+body #root .nh-link.active,
+body #root .nh-mobile-link.active {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+body #root .nh-toggle-btn,
+body #root .nh-close-btn {
+  color: var(--color-primary);
+}
+
+body #root .nh-mobile-menu {
+  background: var(--color-surface);
+}
+
+body #root .nh-mobile-header {
+  border-bottom-color: var(--color-border);
+}
+
+body #root .nh-mobile-logo-text {
+  color: var(--color-primary);
+}
+
+body #root .nh-mobile-link.active {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* Content stays visible without JavaScript; shared reveals move gently upward. */
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body #root .intro-contentBlock [data-aos="fade-left"],
+body #root .intro-contentBlock [data-aos="fade-right"] {
+  transform: translate3d(0, 10px, 0) !important;
+}
+
+body #root .intro-contentBlock [data-aos="fade-left"].aos-animate,
+body #root .intro-contentBlock [data-aos="fade-right"].aos-animate {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* Preserve calm transitions and remove motion when requested. */
+@media (prefers-reduced-motion: reduce) {
+  body #root *,
+  body #root *::before,
+  body #root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body #root .WholeBody .sacred-sites-section,
+  body #root .temple-admin-hero,
+  body #root .festivals-section,
+  body #root .worship-section,
+  body #root .donation-new-wrapper {
+    padding-top: calc(var(--hn-height, 100px) + 20px);
+  }
+
+  body #root .festivals-content {
+    padding: 12px 0;
+  }
+
+  body #root .festival-card,
+  body #root .festival-card.right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body #root .admin-text-wrapper {
+    padding: 24px 18px;
+  }
+
+  body #root .admin-temple-image {
+    height: clamp(190px, 58vw, 280px);
+  }
+
+  body #root .festival-image {
+    width: calc(100% - 28px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 14px 14px 0;
+  }
+
+  body #root .worship-card {
+    padding: 18px;
+  }
+
+  body #root .website-dev-container {
+    padding: 20px 14px;
+  }
+
+  body #root .glass-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  body #root .hindi-nav-root {
+    --hn-height: 100px;
+  }
+
+  body #root .nh-institution-bar {
+    min-height: 32px;
+    padding-inline: 14px;
+    font-size: clamp(0.6rem, 2.7vw, 0.72rem);
+    gap: 4px;
+  }
+
+  body #root .nh-language-switch {
+    padding-inline: 4px;
+  }
+}

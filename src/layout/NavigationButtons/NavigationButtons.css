@@ -14,10 +14,10 @@
   font-size: 1rem;
   font-weight: 600;
   color: #fff;
-  background-color: #222;
+  background-color: #6d382d;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 50px;
+  border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -30,42 +30,17 @@
 }
 
 .intro-navButton:hover {
-  background-color: #007aff;
+  background-color: #914a32;
   transform: translateY(-2px);
 }
 
-.intro-navButton.intro-prev {
-  background-color: #444;
-}
+.intro-navButton.intro-prev { background-color: #7c6759; }
 
 .intro-navButton.intro-prev:hover {
-  background-color: #007aff;
+  background-color: #914a32;
 }
 
-/* --- RESPONSIVE STYLES --- */
 @media (max-width: 767px) {
-  .intro-pageContainer {
-    padding-top: 80px;
-  }
-
-  .intro-contentBlock {
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .intro-contentBlock.intro-reverse {
-    flex-direction: column;
-  }
-
-  .intro-introText {
-    text-align: center;
-  }
-
-  .intro-introImg {
-    height: 300px;
-  }
-
   .intro-navButton {
     width: 100%;
   }
@@ -74,11 +49,4 @@
     flex-direction: column;
   }
 
-  .intro-navButton.intro-prev {
-    order: 1;
-  }
-
-  .intro-navButton {
-    order: 2;
-  }
 }

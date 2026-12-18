@@ -2,6 +2,7 @@ import "../../Styling/TempleAdministration.css";
 import NavbarEnglish from "../../layout/Navbar/NavbarEnglish.jsx";
 import FooterEnglish from "../../layout/Footer/FooterEnglish.jsx";
 import NavigationButtons from "../../layout/NavigationButtons/NavigationButtons.jsx";
+import templeAdministrationImage from "../../assets/TempleAdminstration/templeAdinistration.jpg";
 
 export default function TempleAdministration() {
   return (
@@ -11,6 +12,13 @@ export default function TempleAdministration() {
         <section className="temple-admin-hero">
           <div className="overlay">
             <div className="admin-text-wrapper">
+              <img
+                src={templeAdministrationImage}
+                alt=""
+                className="admin-temple-image"
+                loading="eager"
+                decoding="async"
+              />
               <h1 className="admin-hero-heading">
                 Ansuya Temple Administration
               </h1>

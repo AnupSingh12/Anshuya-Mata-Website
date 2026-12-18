@@ -1,6 +1,6 @@
 .WholeBody {
   position: relative;
-  background-image: url("../assets/NearbySites/nearbyBackground.jpg");
+  background-image: url("../assets/NearBySites/nearbyBackground.jpg");
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
@@ -39,6 +39,25 @@
   border-top: 2px solid rgba(255, 255, 255, 0.2);
 }
 
+.yatra-section h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(255, 220, 160, 0.55);
+  border-radius: 12px;
+  background: rgba(43, 22, 12, 0.82);
+  color: #fff8eb;
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+  overflow-wrap: anywhere;
+}
+
 .yatra-item {
   display: flex;
   align-items: center;
@@ -75,6 +94,12 @@ html {
 }
 
 @media (max-width: 768px) {
+  .yatra-section h2 {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+  }
+
   .yatra-item {
     flex-direction: column;
     text-align: center;
