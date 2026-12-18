@@ -603,7 +603,7 @@ body #root .af-footer-container .af-copyright {
 
 /* Calm, accessible shared navigation */
 body #root .hindi-nav-root {
-  --hn-height: 108px;
+  --hn-height: 112px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -616,23 +616,24 @@ body #root .hindi-nav-root {
 
 body #root .nh-institution-bar {
   display: flex;
-  flex: 0 0 32px;
+  flex: 0 0 36px;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding-inline: max(clamp(16px, 4vw, 48px), calc((100vw - 1384px) / 2));
+  box-sizing: border-box;
+  padding-inline: max(clamp(20px, 5vw, 64px), calc((100vw - 1384px) / 2));
   color: var(--color-white);
   background: var(--color-primary);
-  font-size: clamp(0.64rem, 0.6rem + 0.22vw, 0.82rem);
+  font-size: clamp(0.75rem, 0.68rem + 0.24vw, 0.88rem);
   line-height: 1.2;
 }
 
 body #root .nh-language-switch {
   flex: 0 0 auto;
-  min-height: 32px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  padding-inline: 8px;
+  padding-inline: 10px;
   color: var(--color-white);
   text-decoration: none;
   transition: background-color var(--duration-fast) ease;
@@ -647,6 +648,8 @@ body #root .nh-language-switch:focus-visible {
 body #root .nh-content {
   min-height: 0;
   flex: 1 1 auto;
+  box-sizing: border-box;
+  padding-inline: clamp(20px, 5vw, 64px);
 }
 
 body #root .nh-logo {
@@ -772,17 +775,23 @@ body #root .intro-contentBlock [data-aos="fade-right"].aos-animate {
 
 @media (max-width: 560px) {
   body #root .hindi-nav-root {
-    --hn-height: 100px;
+    --hn-height: 104px;
   }
 
   body #root .nh-institution-bar {
-    min-height: 32px;
-    padding-inline: 14px;
-    font-size: clamp(0.6rem, 2.7vw, 0.72rem);
-    gap: 4px;
+    flex-basis: 36px;
+    min-height: 36px;
+    padding-inline: 16px;
+    font-size: clamp(0.68rem, 2.9vw, 0.76rem);
+    gap: 8px;
   }
 
   body #root .nh-language-switch {
-    padding-inline: 4px;
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+
+  body #root .nh-content {
+    padding-inline: 16px;
   }
 }
